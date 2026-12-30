@@ -1,0 +1,37 @@
+[package]
+name = "nda-app"
+version = "1.0.0"
+edition = "2021"
+description = "Makes a short mutual NDA as a fillable or final PDF, entirely in the browser"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pdf-writer = "0.16"
+subsetter = "0.2"
+ttf-parser = "0.25"
+miniz_oxide = "0.9"
+unicode-normalization = "0.1"
+lopdf = { version = "0.48", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.131"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+getrandom = { version = "0.4", features = ["wasm_js"] }
+web-sys = { version = "0.3", features = [
+  "Window", "Document", "Element", "HtmlElement", "HtmlInputElement", "HtmlSelectElement",
+  "HtmlTextAreaElement", "HtmlButtonElement", "HtmlImageElement", "HtmlAnchorElement", 
+  "Node", "Event", "EventTarget", "PointerEvent", "MouseEvent", "KeyboardEvent", "BeforeUnloadEvent",
+  "File", "FileList", "Blob", "BlobPropertyBag", "Url", "DomRect", "DomTokenList", "CssStyleDeclaration",
+  "ValidityState", "ScrollIntoViewOptions", "ScrollBehavior", "ScrollLogicalPosition",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = "debuginfo"
